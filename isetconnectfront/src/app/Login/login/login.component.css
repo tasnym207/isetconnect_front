@@ -1,0 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap');
+
+.wrapper {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+
+  .bg-animate, .bg-animate2 {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, #e2e1e5, #3c5578);
+    z-index: -1;
+  }
+}
+
+.form-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 400px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 40px;
+  border-radius: 20px;
+  border-left: 1px solid rgba(255, 255, 255, 0.3);
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  box-shadow: 20px 20px 40px -6px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  transition: all 0.2s ease-in-out;
+
+  h2 {
+    color: #fff;
+    font-size: 2rem;
+    margin-bottom: 30px;
+  }
+
+  .input-box {
+    position: relative;
+    margin-bottom: 30px;
+
+    input {
+      width: 100%;
+      padding: 15px 20px;
+      background: transparent;
+      border: none;
+      border-left: 1px solid rgba(255, 255, 255, 0.3);
+      border-top: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 30px;
+      backdrop-filter: blur(5px);
+      box-shadow: 4px 4px 60px rgba(0, 0, 0, 0.2);
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
+      transition: all 0.2s ease-in-out;
+
+      &:focus {
+        outline: none;
+        box-shadow: 4px 4px 60px rgba(0, 0, 0, 0.3);
+      }
+    }
+
+    label {
+      position: absolute;
+      left: 20px;
+      top: 15px;
+      color: #fff;
+      pointer-events: none;
+      transition: 0.3s;
+    }
+
+    i {
+      position: absolute;
+      right: 20px;
+      top: 15px;
+      color: #fff;
+    }
+
+    input:focus ~ label,
+    input:valid ~ label {
+      top: -20px;
+      left: 10px;
+      font-size: 0.8rem;
+    }
+  }
+
+  .btn {
+    width: 100%;
+    padding: 15px;
+    background: #fff;
+    border: none;
+    border-radius: 30px;
+    color: blue;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+
+    &:hover {
+      background: #f0f0f0;
+    }
+  }
+
+  .logreg-link {
+    margin-top: 30px;
+    color: #fff;
+
+    a {
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+.info-text {
+  position: absolute;
+  top: 50%;
+  right: 10%;
+  transform: translateY(-50%);
+  width: 300px;
+  color: #fff;
+
+  h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+  }
+
+  p {
+    font-size: 1rem;
+    opacity: 0.8;
+  }
+}
+
+/* Animation classes */
+.animation {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 0.5s forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

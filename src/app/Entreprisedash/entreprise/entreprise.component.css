@@ -1,0 +1,7 @@
+.container { max-width: 800px; margin: 2rem auto; }
+    .postulation-card { 
+      background: #f8f9fa; 
+      padding: 1.5rem; 
+      border-radius: 8px;
+      margin-top: 1rem;
+    }

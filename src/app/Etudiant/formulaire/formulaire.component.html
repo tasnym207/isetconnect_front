@@ -1,0 +1,41 @@
+<form [formGroup]="emploiForm" (ngSubmit)="submitCV()" enctype="multipart/form-data">
+  <div class="form-group">
+    <label for="cvFile">Sélectionnez votre CV (PDF, DOC, DOCX)</label>
+    <input 
+      type="file" 
+      id="cvFile"
+      (change)="onFileChange($event)"
+      accept=".pdf,.doc,.docx"
+      class="form-control"
+      required>
+      
+    @if (emploiForm.get('file')?.invalid && (emploiForm.get('file')?.dirty || emploiForm.get('file')?.touched)) {
+      <div class="text-danger">
+        Un fichier est requis
+      </div>
+    }
+  </div>
+
+  <button type="submit" class="btn btn-primary" >
+   envoyer le cv
+  </button>
+
+  <!-- @if (uploadProgress !== null) {
+    <div class="progress mt-3">
+      <div class="progress-bar" 
+           [style.width]="uploadProgress + '%'"
+           [attr.aria-valuenow]="uploadProgress"
+           role="progressbar">
+        {{uploadProgress}}%
+      </div>
+    </div>
+  }
+
+  @if (uploadMessage) {
+    <div class="alert mt-3" 
+         [class.alert-success]="!isUploading" 
+         [class.alert-info]="isUploading">
+      {{uploadMessage}}
+    </div>
+  } -->
+</form>

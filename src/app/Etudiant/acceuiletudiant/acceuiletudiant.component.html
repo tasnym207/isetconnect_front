@@ -1,0 +1,63 @@
+<div class="dashboard">
+    <h1>Emplois</h1>
+
+    <div class="section">
+        <div class="departments">
+            <h2 class="department-title">Emplois du département TI</h2>
+        </div>
+    <div class="image-grid">
+    @for (emploi of emplois; track emploi) {
+        <div class="image-card">
+            <div class="image-wrapper">
+                <img [src]="'http://localhost:8082/' + emploi.cheminFichier"
+                     alt="Aperçu de l'emploi"
+                     class="preview-image">
+            </div>
+            <div class="image-info">
+                <h3 class="image-description">{{emploi.description}}</h3>
+                <div class="image-actions">
+                    <a [href]="'http://localhost:8082/' + emploi.cheminFichier"
+                       download
+                       class="download-btn">
+                        <i class="bi bi-download"></i> Voir
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+    </div>
+
+    <hr>
+
+    <h2>Moyenne</h2>
+    <div class="section">
+        <div class="departments">
+            <h2 class="department-title">Moyennes du département TI</h2>
+        </div>
+    <div class="image-grid">
+    @for (moyenne of moyennes; track moyenne) {
+        <div class="image-card">
+            <div class="image-wrapper">
+                <img [src]="'http://localhost:8082/' + moyenne.cheminFichier"
+                     alt="Aperçu de la moyenne"
+                     class="preview-image">
+            </div>
+            <div class="image-info">
+                <!-- Ajoutez la description si elle existe dans vos données -->
+                @if (moyenne.description) {
+                    <h3 class="image-description">{{moyenne.description}}</h3>
+                }
+                <div class="image-actions">
+                    <a [href]="'http://localhost:8082/' + moyenne.cheminFichier"
+                       download
+                       class="download-btn">
+                        <i class="bi bi-download"></i> Voir
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+    </div>
+</div>

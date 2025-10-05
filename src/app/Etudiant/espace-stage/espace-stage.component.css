@@ -1,0 +1,251 @@
+/* Conteneur principal */
+form {
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background-color: #f8f9fa;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Titre (ajoutez-en un si besoin) */
+  h2 {
+    color: #2c3e50;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+  }
+
+  /* Groupe de formulaire */
+  .form-group {
+    margin-bottom: 1.5rem;
+  }
+
+  /* Label */
+  label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #495057;
+    font-weight: 500;
+  }
+
+  /* Champ fichier personnalisé */
+  .form-control {
+    display: block;
+    width: 100%;
+    padding: 0.75rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #495057;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid #ced4da;
+    border-radius: 0.375rem;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+  }
+
+  .form-control:focus {
+    border-color: #80bdff;
+    outline: 0;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+  }
+
+  /* Bouton */
+  .btn-primary {
+    display: inline-block;
+    width: 100%;
+    padding: 0.75rem;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+    vertical-align: middle;
+    cursor: pointer;
+    background-color: #3498db;
+    border: 1px solid #3498db;
+    border-radius: 0.375rem;
+    transition: all 0.3s ease;
+  }
+
+  .btn-primary:hover {
+    background-color: #2980b9;
+    border-color: #2980b9;
+    transform: translateY(-1px);
+  }
+
+  /* Message d'erreur */
+  .text-danger {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    color: #e74c3c;
+  }
+
+  /* Style pour le champ fichier (optionnel) */
+  input[type="file"]::file-selector-button {
+    padding: 0.5rem 1rem;
+    margin-right: 1rem;
+    background-color: #e9ecef;
+    border: 1px solid #ced4da;
+    border-radius: 0.25rem;
+    transition: background-color 0.15s;
+  }
+
+  input[type="file"]::file-selector-button:hover {
+    background-color: #dee2e6;
+  }
+
+  /* Animation pendant l'upload (décommenter si besoin) */
+  .progress {
+    height: 1.5rem;
+    margin-top: 1.5rem;
+    background-color: #e9ecef;
+    border-radius: 0.375rem;
+  }
+
+  .progress-bar {
+    background-color: #2ecc71;
+    transition: width 0.6s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+  }
+
+  /* Messages d'état (décommenter si besoin) */
+  .alert {
+    padding: 1rem;
+    margin-top: 1rem;
+    border-radius: 0.375rem;
+  }
+
+  .alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+  }
+
+  .alert-info {
+    background-color: #d1ecf1;
+    color: #0c5460;
+    border: 1px solid #bee5eb;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f7fa;
+    margin: 0;
+    padding: 20px;
+    color: #333;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+}
+
+h1 {
+    color: #2c3e50;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+.section {
+    margin-bottom: 30px;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    border-left: 4px solid #3498db;
+}
+
+.section-title {
+    font-weight: bold;
+    color: #3498db;
+    margin-bottom: 15px;
+    font-size: 1.2em;
+}
+
+.upload-area {
+    border: 2px dashed #bdc3c7;
+    padding: 30px;
+    text-align: center;
+    border-radius: 8px;
+    margin: 20px 0;
+    background-color: #f8f9fa;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.upload-area:hover {
+    border-color: #3498db;
+    background-color: #e8f4fc;
+}
+
+.upload-icon {
+    font-size: 40px;
+    color: #3498db;
+    margin-bottom: 10px;
+}
+
+.btn {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s;
+}
+
+.btn:hover {
+    background-color: #2980b9;
+}
+
+.status {
+    padding: 15px;
+    background-color: #e8f8f5;
+    border-radius: 8px;
+    border-left: 4px solid #2ecc71;
+    margin-top: 20px;
+}
+
+.status-title {
+    font-weight: bold;
+    color: #27ae60;
+    margin-bottom: 10px;
+}
+
+.documents-list {
+    margin-top: 15px;
+    padding-left: 20px;
+}
+
+.documents-list li {
+    margin-bottom: 8px;
+}
+.card {
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.status {
+  padding: 12px;
+  border-radius: 6px;
+}
+
+.invalid-feedback {
+  font-size: 0.85rem;
+}
+
+@media (max-width: 768px) {
+  .card {
+    margin-bottom: 20px;
+  }
+}

@@ -1,0 +1,53 @@
+<div class="container mt-5">
+  <h2>Nouvelle Offre de Stage</h2>
+  <form [formGroup]="offreForm" (ngSubmit)="submitOffre()">
+
+    <!-- Titre -->
+    <div class="form-group mb-3">
+      <label for="titre">Titre de l'offre *</label>
+      <input type="text" id="titre" formControlName="titre" class="form-control" required>
+    </div>
+
+    <!-- Description -->
+    <div class="form-group mb-3">
+      <label for="description">Description *</label>
+      <textarea id="description" formControlName="description" class="form-control" rows="4" required></textarea>
+    </div>
+
+    <!-- Durée -->
+    <div class="form-group mb-3">
+      <label for="duree">Durée *</label>
+      <select id="duree" formControlName="duree" class="form-control" required>
+        <option value="">Sélectionnez...</option>
+        <option value="1 mois">1 mois</option>
+        <option value="2 mois">2 mois</option>
+        <option value="3 mois">3 mois</option>
+        <option value="4 mois">4 mois</option>
+        <option value="5 mois">5 mois</option>
+        <option value="6 mois">6 mois</option>
+      </select>
+    </div>
+
+    <!-- Type -->
+    <div class="form-group mb-3">
+      <label for="type">Type *</label>
+      <select id="type" formControlName="type" class="form-control" required>
+        <option value="">Sélectionnez...</option>
+        <option value="TI">Technologies Informatiques</option>
+        <option value="MKT">Marketing</option>
+        <option value="RH">Ressources Humaines</option>
+        <option value="FIN">Finance</option>
+      </select>
+    </div>
+
+    <!-- Zone -->
+    <div class="form-group mb-3">
+      <label for="zone">Zone *</label>
+      <input type="text" id="zone" formControlName="zone" class="form-control" required>
+    </div>
+
+    <button type="submit" class="btn btn-primary" [disabled]="offreForm.invalid">
+      Publier l'offre
+    </button>
+  </form>
+</div>

@@ -1,0 +1,35 @@
+/* opportunites-entreprises.component.css */
+.card {
+  border: none;
+  border-radius: 10px;
+}
+
+.table {
+  margin-bottom: 0;
+}
+
+.table th {
+  padding: 1rem;
+  border-top: none;
+  border-bottom: 2px solid #dee2e6;
+}
+
+.table td {
+  padding: 1rem;
+  vertical-align: middle;
+}
+
+.btn-outline-primary {
+  border-color: #0d6efd;
+  color: #0d6efd;
+  transition: all 0.2s;
+}
+
+.btn-outline-primary:hover {
+  background-color: #0d6efd;
+  color: white;
+}
+
+.bi {
+  font-size: 0.9rem;
+}

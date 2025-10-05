@@ -1,0 +1,39 @@
+<div class="wrapper">
+  <span class="bg-animate"></span>
+  <span class="bg-animate2"></span>
+
+  <div class="form-box login">
+    <h2 class="animation" [style.--i]="0" [style.--j]="21">Login</h2>
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+<div class="input-box animation" [style.--i]="1" [style.--j]="22">
+  <input type="text" id="username" formControlName="username" required>
+  <label for="username">Username</label>
+</div>
+<div class="input-box animation" [style.--i]="2" [style.--j]="23">
+  <input type="password" id="password" formControlName="password" required>
+  <label for="password">Password</label>
+</div>
+
+
+      <!-- Error message display with @if -->
+      @if (errorMessage) {
+        <div class="error-message animation" [style.--i]="3" [style.--j]="23.5">
+          {{ errorMessage }}
+        </div>
+      }
+
+      <button type="submit" class="btn animation" [style.--i]="4" [style.--j]="24"
+              [disabled]="!loginForm.valid">Login</button>
+
+      <div class="logreg-link animation" [style.--i]="5" [style.--j]="25">
+        <p>Don't have an account? <a routerLink="/signin" class="register-link">Sign Up</a></p>
+        <p>Forgot Password? <a routerLink="/forgot-password" class="register-link">Reset</a></p>
+      </div>
+    </form>
+  </div>
+
+  <div class="info-text login">
+    <h2 class="animation" [style.--i]="0" [style.--j]="20">Welcome Back!</h2>
+    <p class="animation" [style.--i]="1" [style.--j]="21">Already a Member? Please Login.</p>
+  </div>
+</div>

@@ -1,0 +1,41 @@
+.bgcolor{
+  background-color: #E5F0FC;
+}
+
+
+/* Appliquer la police à la barre de navigation */
+.navbar {
+font-family: 'Roboto', sans-serif;
+}
+
+/* Personnaliser les liens */
+.nav-link {
+font-weight: 500; /* Poids de la police */
+font-size: 1.1rem; /* Taille de la police */
+}
+
+/* Style pour les liens actifs */
+.nav-link.active {
+font-weight: 800;
+color:#008DBD; /* Poids de la police plus épais pour les liens actifs */
+
+}
+/* Personnaliser le champ de recherche */
+.input-group {
+width: 600px; /* Limite la largeur du champ de recherche */
+}
+
+/* Personnaliser le bouton */
+
+.icon{
+  background-color: #F26334;
+}
+a{
+  color: #002C6C;
+}
+.badge {
+  margin-left: 5px;
+  font-size: 0.8em;
+  padding: 0.25em 0.6em;
+  border-radius: 50%;
+}

@@ -1,0 +1,205 @@
+<div class="container-fluid py-2">
+  <h1 class="mb-4">Espace Diffusion - Administrateur</h1>
+
+  <div class="row">
+    <div class="col-10">
+      <!-- Carte Emplois du Temps -->
+      <div class="card dashboard-card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h5 class="mb-0">Emplois du Temps</h5>
+          <span class="badge bg-primary">{{emplois.length}} fichiers publiés</span>
+        </div>
+        <div class="card-body">
+          <button class="btn btn-primary" (click)="toggleEmploiForm()">
+            {{showEmploiForm ? 'Annuler' : 'Ajouter un emploi du temps'}}
+          </button>
+
+          <!-- Formulaire d'upload emploi -->
+          @if (showEmploiForm) {
+            <form [formGroup]="emploiForm" (ngSubmit)="submitEmploi()" class="mt-4">
+              <h4>Téléverser un nouvel emploi du temps</h4>
+
+              <div class="mb-3">
+                <label class="form-label">Choisir un fichier</label>
+                <input type="file" class="form-control" (change)="onEmploiFileChange($event)" accept=".pdf,.jpg,.jpeg,.png" required>
+                @if (emploiForm.get('file')?.invalid && emploiForm.get('file')?.touched) {
+                  <small class="text-danger">Un fichier est requis</small>
+                }
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Classe</label>
+                <select class="form-select" formControlName="classe" required>
+                  <option value="">Sélectionnez une classe</option>
+                  @for (class of classes; track class) {
+                    <option [value]="class">{{class}}</option>
+                  }
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Semestre</label>
+                <select class="form-select" formControlName="semestre" required>
+                  <option value="S1">Semestre 1</option>
+                  <option value="S2">Semestre 2</option>
+                  <option value="S3">Semestre 3</option>
+                  <option value="S4">Semestre 4</option>
+                  <option value="S5">Semestre 5</option>
+                  <option value="S6">Semestre 6</option>
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Description</label>
+                <input type="text" class="form-control" formControlName="description" required>
+              </div>
+
+              <button type="submit" class="btn btn-success" [disabled]="emploiForm.invalid">Téléverser</button>
+            </form>
+          }
+
+          <!-- Liste des emplois existants -->
+          @if (!showEmploiForm && emplois.length > 0) {
+            <div class="mt-4">
+              <h5>Liste des Emplois du Temps</h5>
+              <table class="table table-striped">
+                <thead>
+                  <tr>
+                    <th>emplois</th>
+                    <th>Nom</th>
+                    <th>Date</th>
+                    <th>Description</th>
+<th>Visibilité</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (emploi of emplois; track emploi.id) {
+                    <tr>
+                <td><img [src]="'http://localhost:8082/' + emploi.cheminFichier" alt="Aperçu" width="100"></td>
+                      <td>{{emploi.nom}}</td>
+                      <td>{{emploi.dateUpload | date:'dd/MM/yyyy'}}</td>
+                      <td>{{emploi.description}}</td>
+                      <td>
+                        <span class="badge" [ngClass]="emploi.visible ? 'bg-success' : 'bg-secondary'">
+                          {{emploi.visible ? 'Visible' : 'Masqué'}}
+                        </span>
+                      </td>
+                      <td>
+                        <button class="btn btn-sm btn-warning me-2" (click)="toggleVisibility(emploi.id)">
+                          {{emploi.visible ? 'Masquer' : 'Afficher'}}
+                        </button>
+                        <button class="btn btn-sm btn-danger" (click)="deleteEmploi(emploi.id)">Supprimer</button>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+
+          @if (!showEmploiForm && emplois.length === 0) {
+            <div class="alert alert-info mt-4">
+              Aucun emploi du temps n'a été publié pour le moment.
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Carte Bulletins de Notes -->
+      <div class="card dashboard-card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h5 class="mb-0">Bulletins de Notes</h5>
+          <span class="badge bg-primary">{{moyennes.length}} fichiers publiés</span>
+        </div>
+        <div class="card-body">
+          <button class="btn btn-primary" (click)="toggleMoyenneForm()">
+            {{showMoyenneForm ? 'Annuler' : 'Ajouter des moyennes'}}
+          </button>
+
+          <!-- Formulaire d'upload des moyennes -->
+          @if (showMoyenneForm) {
+            <!-- Formulaire d'upload des moyennes -->
+<form [formGroup]="moyenneForm" (ngSubmit)="submitMoyenne()" class="mt-4">
+  <h4>Téléverser un nouveau bulletin</h4>
+
+  <div class="mb-3">
+    <label class="form-label">Choisir un fichier</label>
+    <input type="file" class="form-control" (change)="onMoyenneFileChange($event)" accept=".pdf,.xlsx,.xls,.png,.jpg" required>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Classe</label>
+    <select class="form-select" formControlName="classe" required>
+      <option value="">Sélectionnez une classe</option>
+      @for (class of classes; track class) {
+        <option [value]="class">{{class}}</option>
+      }
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Semestre</label>
+    <select class="form-select" formControlName="semestre" required>
+      <option value="S1">Semestre 1</option>
+      <option value="S2">Semestre 2</option>
+      <option value="S3">Semestre 3</option>
+      <option value="S4">Semestre 4</option>
+      <option value="S5">Semestre 5</option>
+      <option value="S6">Semestre 6</option>
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Description</label>
+    <input type="text" class="form-control" formControlName="description" required>
+  </div>
+
+  <button type="submit" class="btn btn-success" [disabled]="moyenneForm.invalid">Téléverser</button>
+</form>
+          }
+
+          <!-- Liste des moyennes existantes -->
+          @if (!showMoyenneForm && moyennes.length > 0) {
+            <div class="mt-4">
+              <h5>Liste des Bulletins</h5>
+              <table class="table table-striped">
+                <thead>
+                  <tr>
+                    <th>Nom</th>
+
+                    <th>Date</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (moyenne of moyennes; track moyenne.id) {
+                    <tr>
+                       <td>{{moyenne.nom}}</td>
+                      <td>{{moyenne.dateUpload | date:'dd/MM/yyyy'}}</td>
+                      <td>{{moyenne.description}}</td>
+                      <td>
+                        <a [href]="moyenne.fileUrl" target="_blank" class="btn btn-sm btn-primary me-2">
+                          <i class="bi bi-download"></i>
+                        </a>
+                        <button class="btn btn-sm btn-danger" (click)="deleteMoyenne(moyenne.id)">
+                          <i class="bi bi-trash"></i>
+                        </button>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+
+          @if (!showMoyenneForm && moyennes.length === 0) {
+            <div class="alert alert-info mt-4">
+              Aucun bulletin de notes n'a été publié pour le moment.
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

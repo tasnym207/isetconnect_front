@@ -1,0 +1,44 @@
+<!-- Espace sous le menu -->
+<div class="menu-spacer" style="height: 40px;"></div>
+
+<div class="container mt-4">
+  <!-- Carte Étudiants - Version professionnelle -->
+  <div class="row">
+    <div class="col-12 mb-4">
+      @if (nbEtudiants !== undefined) {
+        <div class="card analytics-card student-card">
+          <div class="card-body p-4 d-flex flex-column">
+            <div class="d-flex align-items-center mb-3">
+              <div class="icon-container bg-primary-light">
+                <i class="fas fa-user-graduate text-primary"></i>
+              </div>
+              <span class="card-category ms-3">ÉTUDIANTS INSCRITS</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-end">
+              <h2 class="card-value mb-0">{{ nbEtudiants }}</h2>
+              <span class="card-trend text-success">
+                <i class="fas fa-arrow-up me-1"></i> 5.2% vs dernier mois
+              </span>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Graphique - Version professionnelle -->
+  <div class="row">
+    <div class="col-12">
+      <div class="card analytics-card chart-card">
+        <div class="card-header border-0 bg-white">
+          <h5 class="card-title mb-0">STATISTIQUES DES STAGES</h5>
+        </div>
+        <div class="card-body pt-0">
+          <div class="chart-container" style="height: 400px;">
+            <canvas #stageChart></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

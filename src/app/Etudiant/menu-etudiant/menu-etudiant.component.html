@@ -1,0 +1,50 @@
+<nav class="navbar navbar-expand-sm bgcolor navbar-light">
+    <div class="container-fluid">
+
+   <!-- Logo -->
+   <a class="navbar-brand" href="#">
+    <img src="ISET-Charguia.png" alt="Logo" class="img-fluid rounded" style="width: 150px; height: 90px;">
+  </a>
+      <!-- Bouton de bascule pour les petits écrans -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Contenu du menu -->
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link" routerLinkActive="active" routerLink="/etudiant-dashboard/Accueil" >Acceuil</a>
+          </li>
+        </ul>
+        <ul class="navbar-nav me-auto">
+            <li class="nav-item">
+              <a class="nav-link" routerLinkActive="active" routerLink="/etudiant-dashboard/OffreEtOpportunites" >Offres et opportunites</a>
+            </li>
+          </ul>
+
+
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link" routerLinkActive="active" routerLink="/etudiant-dashboard/EspaceStage" >Espace Stage</a>
+          </li>
+        </ul>
+
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link" routerLinkActive="active" routerLink="/etudiant-dashboard/DocumentUtil" >Document Util</a>
+          </li>
+        </ul>
+
+        <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <!-- <button class="nav-link" routerLinkActive="active" ><i class="bi bi-file-person-fill"></i> ADMIN</button> -->
+          <a class="nav-link" routerLinkActive="active" routerLink="/etudiant-dashboard/compte" >Compte</a>
+        </li>
+          <li class="nav-item">
+            <button class="nav-link" routerLinkActive="active" (click)="onDisconnect()"><i class="bi bi-power"></i> Déconnexion</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>

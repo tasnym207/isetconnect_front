@@ -1,0 +1,10 @@
+<div>
+  <h1>Documents de type CV</h1>
+  <ul>
+    @for(emploi of emplois;track $index){
+    <li >
+      {{ emploi.nom }} 
+      <button (click)="downloadEmploi(emploi.id)">Télécharger</button>
+    </li>}
+  </ul>
+</div>

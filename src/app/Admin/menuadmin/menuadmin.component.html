@@ -1,0 +1,64 @@
+<nav class="navbar navbar-expand-sm bgcolor navbar-light">
+  <div class="container-fluid">
+
+ <!-- Logo -->
+
+<div class="d-inline-block p-3 rounded-4 shadow-sm">
+  <img src="ISET-Charguia.png"
+       alt="Institution Logo"
+       class="img-fluid"
+       style="width: 150px; height: 90px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.08));">
+</div>
+
+    <!-- Bouton de bascule pour les petits écrans -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Contenu du menu -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link" routerLinkActive="active" routerLink="/admin-dashboard/home" ><i class="bi bi-house-fill fs-1"></i></a>
+        </li>
+      </ul>
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link" routerLinkActive="active" routerLink="/admin-dashboard/gestionetudiant" >Gestion des Etudiants</a>
+        </li>
+      </ul>
+
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link" routerLinkActive="active" routerLink="/admin-dashboard/infosetudiant" >Info Etudiants</a>
+        </li>
+      </ul>
+
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link" routerLinkActive="active" routerLink="/admin-dashboard/demandes" >Demande des stages</a>
+        </li>
+      </ul>
+
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link" routerLinkActive="active" routerLink="/admin-dashboard/offres" >Offres des entreprise</a>
+        </li>
+      </ul>
+   <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link" routerLinkActive="active" routerLink="/admin-dashboard/deposer-document" >Deposer Document </a>
+        </li>
+      </ul>
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <!-- <button class="nav-link" routerLinkActive="active" ><i class="bi bi-file-person-fill"></i> ADMIN</button> -->
+          <a class="nav-link" routerLinkActive="active" routerLink="/admin-dashboard/compte" >Compte</a>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" routerLinkActive="active" (click)="onDisconnect()"><i class="bi bi-power" ></i> Déconnexion</button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

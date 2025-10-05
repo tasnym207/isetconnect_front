@@ -1,0 +1,53 @@
+/* .chart-container {
+  position: relative;
+  width: 100%;
+  min-height: 250px;
+}
+
+.card {
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: scale(1.02);
+} */
+/* Styles pour les cartes analytiques */
+/* Styles améliorés pour la disposition verticale */
+.analytics-card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  margin-bottom: 24px;
+}
+
+.student-card {
+  background: white;
+  border-left: 4px solid #4e73df;
+  padding: 20px;
+}
+
+.chart-card {
+  background: white;
+}
+
+/* Ajustements spécifiques pour la carte Étudiants */
+.student-card .card-body {
+  padding: 1.5rem;
+}
+
+/* Hauteur augmentée pour le graphique */
+.chart-container {
+  min-height: 400px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .chart-container {
+    height: 300px !important;
+  }
+
+  .card-value {
+    font-size: 2rem;
+  }
+}

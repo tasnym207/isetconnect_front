@@ -1,0 +1,22 @@
+<div class="container mt-4">
+  <h1 class="mb-4">CV des etudiants</h1>
+
+  <div class="list-group">
+    @for (cv of cvs; track cv.id; let i = $index) {
+      <div class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+        <div>
+          <h5 class="mb-1">{{ cv.nom }}</h5>
+          <small class="text-muted">Ajouté le {{ cv.dateUpload | date:'dd/MM/yyyy' }}</small>
+        </div>
+        <div>
+          <a [href]="'http://localhost:8082/' + cv.cheminFichier"
+             target="_blank"
+             class="btn btn-outline-primary btn-sm me-2">
+            <i class="bi bi-eye"></i> Voir
+          </a>
+
+        </div>
+      </div>
+    }
+  </div>
+</div>

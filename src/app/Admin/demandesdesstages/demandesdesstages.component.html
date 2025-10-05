@@ -1,0 +1,89 @@
+<!-- gestion-demandes-stage.component.html -->
+<div class="container py-4">
+  <h1 class="mb-4">Gestion des Demandes de Stage</h1>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-striped table-hover">
+          <thead class="table-light">
+            <tr>
+              <th class="col-id">ID</th>
+              <th class="col-name">Étudiant</th>
+              <th class="col-filiere">Filière</th>
+              <th class="col-classe">Classe</th>
+              <th class="col-date">Date Début</th>
+              <th class="col-type">Type</th>
+              <th class="col-file">Fichier</th>
+              <th class="col-actions">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (demande of demandes; track demande.id) {
+              <tr>
+                <td class="col-id">{{ demande.id }}</td>
+                <td class="col-name">
+                  <div class="d-flex align-items-center">
+                    <div>
+                      <strong>{{ demande.etudiant?.nom }}</strong>
+                      <div class="small text-muted">{{ demande.etudiant?.prenom }}</div>
+                    </div>
+                  </div>
+                </td>
+                <td class="col-filiere">
+                  <span class="badge bg-primary-subtle text-primary">{{ demande.etudiant?.filiere }}</span>
+                </td>
+                <td class="col-classe">
+                  {{ demande.etudiant?.classe }}
+                </td>
+                <td class="col-date">
+                  {{ demande.dateDebut | date:'dd/MM/yyyy' }}
+                </td>
+                <td class="col-type">
+                  <span class="badge bg-secondary-subtle text-primary">{{ demande.type }}</span>
+
+
+                </td>
+                <td class="col-file">
+               @for (doc of demande.etudiant?.documents; track doc.id) {
+  <div>
+    <a [href]="'http://localhost:8082/' + doc.cheminFichier" target="_blank">
+      Voir {{ doc.nom }}
+    </a>
+  </div>
+}
+                </td>
+               <!-- gestion-demandes-stage.component.html -->
+               <td class="col-actions">
+                <div class="d-flex flex-column gap-2">
+                  <div class="d-flex gap-2 align-items-center">
+                    <select class="form-select form-select-sm" [(ngModel)]="demande.selectedAction">
+                      <option value="">-- Action --</option>
+                      <option value="accept">Accepter</option>
+                      <option value="reject">Refuser</option>
+                    </select>
+
+                    <button class="btn btn-sm ms-2"
+                            [class.btn-success]="demande.selectedAction === 'accept'"
+                            [class.btn-danger]="demande.selectedAction === 'reject'"
+                            [disabled]="!demande.selectedAction || (demande.selectedAction === 'reject' && !demande.commentaire?.trim())"
+                            (click)="traiterDemande(demande.id, demande.selectedAction, demande.commentaire)">
+                      <i class="bi bi-send-fill"></i> Appliquer
+                    </button>
+                  </div>
+
+                  <div class="input-group input-group-sm">
+                    <input type="text" class="form-control"
+                          placeholder="{{demande.selectedAction === 'reject' ? 'Raison du refus*' : 'Commentaire'}}"
+                          [(ngModel)]="demande.commentaire">
+                  </div>
+                </div>
+              </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

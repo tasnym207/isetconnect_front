@@ -1,0 +1,67 @@
+
+.sticky-top {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding: 10px;
+  border-bottom: 1px solid #447a05;
+}
+
+/* gestionetudiant.component.css */
+.custom-table {
+  width: 100%;
+  table-layout: auto;
+}
+
+.custom-table th, .custom-table td {
+  padding: 0.5rem; /* Réduire le padding */
+  font-size: 0.875rem; /* Taille de police plus petite */
+  white-space: nowrap; /* Empêcher le texte de passer à la ligne */
+}
+
+.custom-table th {
+  background-color: #f8f9fa;
+  position: sticky;
+  top: 0;
+}
+
+/* Pour les colonnes spécifiques */
+.custom-table td:nth-child(1) { width: 80px; } /* ID */
+.custom-table td:nth-child(2),
+.custom-table td:nth-child(3) { width: 100px; } /* Nom/Prénom */
+.custom-table td:nth-child(4) { width: 150px; } /* Email */
+.custom-table td:nth-child(5) { width: 100px; } /* Téléphone */
+.custom-table td:nth-child(6) { width: 70px; }  /* Genre */
+.custom-table td:nth-child(7) { width: 120px; } /* Département */
+.custom-table td:nth-child(8) { width: 120px; } /* Filière */
+.custom-table td:nth-child(9) { width: 80px; }  /* Classe */
+.custom-table td:nth-child(10) { width: 150px; } /* Actions */
+.custom-btn {
+  padding: 10px 20px;
+  font-size: 1.2rem;
+  margin: 30px;
+}
+.btn-outline-primary {
+  font-weight: 800;
+  border-color: #008DBD;
+  color: #008DBD;
+  margin-top: 20px;
+  }
+
+  .btn-outline-primary:hover {
+  background-color:#002C6C;
+  color: #FFFFFF;
+  }
+  .button{
+    margin: 5px;
+    background-color: #002C6C;
+    color: white;
+  }
+
+  input
+{margin-top: 20px;}
+.margin
+{
+  margin-top: 40px;
+  margin-left: 40px;
+}
